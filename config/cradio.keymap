@@ -40,8 +40,8 @@
     };
 
     fast_override {
-        layers = <9>;                             // 9번 레이어(D 홀드): 5배 속도
-        input-processors = <&zip_xy_scaler 5 1>;
+        layers = <9>;                             // 9번 레이어(D 홀드): 10배 속도
+        input-processors = <&zip_xy_scaler 10 1>;
     };
 };
 
@@ -266,7 +266,7 @@ macros {
             ;
     };
 
-    // ===== 화면 모서리 빠른 이동 매크로 (레이어 9의 5배 가속 + 800ms 이동, X/Y 한 번에 입력) =====
+    // ===== 화면 모서리 빠른 이동 매크로 (레이어 9의 10배 가속 + 500ms 이동, X/Y 한 번에 입력) =====
     mv_top_left: mv_top_left {
         compatible = "zmk,behavior-macro";
         #binding-cells = <0>;
@@ -274,7 +274,7 @@ macros {
         tap-ms = <0>;
         bindings
             = <&macro_press &mo 9 &mmv (MOVE_LEFT | MOVE_UP)>
-            , <&macro_wait_time 800>
+            , <&macro_wait_time 500>
             , <&macro_release &mmv (MOVE_LEFT | MOVE_UP) &mo 9>
             ;
     };
@@ -286,7 +286,7 @@ macros {
         tap-ms = <0>;
         bindings
             = <&macro_press &mo 9 &mmv (MOVE_RIGHT | MOVE_UP)>
-            , <&macro_wait_time 800>
+            , <&macro_wait_time 500>
             , <&macro_release &mmv (MOVE_RIGHT | MOVE_UP) &mo 9>
             ;
     };
@@ -298,7 +298,7 @@ macros {
         tap-ms = <0>;
         bindings
             = <&macro_press &mo 9 &mmv (MOVE_LEFT | MOVE_DOWN)>
-            , <&macro_wait_time 800>
+            , <&macro_wait_time 500>
             , <&macro_release &mmv (MOVE_LEFT | MOVE_DOWN) &mo 9>
             ;
     };
@@ -310,7 +310,7 @@ macros {
         tap-ms = <0>;
         bindings
             = <&macro_press &mo 9 &mmv (MOVE_RIGHT | MOVE_DOWN)>
-            , <&macro_wait_time 800>
+            , <&macro_wait_time 500>
             , <&macro_release &mmv (MOVE_RIGHT | MOVE_DOWN) &mo 9>
             ;
     };
