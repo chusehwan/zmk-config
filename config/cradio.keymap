@@ -271,66 +271,6 @@ macros {
             ;
     };
 
-    // ===== 화면 모서리 빠른 이동 매크로 (전용 레이어 10의 40배 속도, 가로 250ms → 세로 250ms, 총 0.5초) =====
-    mv_top_left: mv_top_left {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        wait-ms = <0>;
-        tap-ms = <0>;
-        bindings
-            = <&macro_press &mo 10 &mmv MOVE_LEFT>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_LEFT>
-            , <&macro_press &mmv MOVE_UP>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_UP &mo 10>
-            ;
-    };
-
-    mv_top_right: mv_top_right {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        wait-ms = <0>;
-        tap-ms = <0>;
-        bindings
-            = <&macro_press &mo 10 &mmv MOVE_RIGHT>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_RIGHT>
-            , <&macro_press &mmv MOVE_UP>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_UP &mo 10>
-            ;
-    };
-
-    mv_bot_left: mv_bot_left {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        wait-ms = <0>;
-        tap-ms = <0>;
-        bindings
-            = <&macro_press &mo 10 &mmv MOVE_LEFT>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_LEFT>
-            , <&macro_press &mmv MOVE_DOWN>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_DOWN &mo 10>
-            ;
-    };
-
-    mv_bot_right: mv_bot_right {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        wait-ms = <0>;
-        tap-ms = <0>;
-        bindings
-            = <&macro_press &mo 10 &mmv MOVE_RIGHT>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_RIGHT>
-            , <&macro_press &mmv MOVE_DOWN>
-            , <&macro_wait_time 250>
-            , <&macro_release &mmv MOVE_DOWN &mo 10>
-            ;
-    };
 
 };
 combos {
@@ -558,9 +498,9 @@ behaviors {
 
         mouse_layer_2 {
             bindings = <
-            &mv_top_left  &trans   &msc SCRL_LEFT             &msc SCRL_RIGHT             &mv_top_right    &kp LC(W)     &kp LC(PG_UP)   &mmv MOVE_UP    &kp LC(PG_DN)    &kp F11
+            &trans        &trans   &msc SCRL_LEFT             &msc SCRL_RIGHT             &trans    &kp LC(W)     &kp LC(PG_UP)   &mmv MOVE_UP    &kp LC(PG_DN)    &kp F11
             &trans        &trans   &layer_tab 9 LC(LG(LEFT))  &layer_tab 7 LC(LG(RIGHT))  &win_tab    &kp LEFT      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp RIGHT
-            &mv_bot_left  &td_m_x  &td_m_c                    &td_m_v                     &mv_bot_right    &kp LA(LEFT)  &msc SCRL_UP    &msc SCRL_DOWN  &kp F            &kp LA(RIGHT)
+            &trans        &td_m_x  &td_m_c                    &td_m_v                     &trans    &kp LA(LEFT)  &msc SCRL_UP    &msc SCRL_DOWN  &kp F            &kp LA(RIGHT)
                                                               &to 0                       &lclk_layer    &mkp LCLK     &mkp RCLK
             >;
         };
