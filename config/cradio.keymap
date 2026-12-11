@@ -1,12 +1,13 @@
 // Copyright (c) 2022 The ZMK Contributors
 // SPDX-License-Identifier: MIT
 
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1800  // default: 600
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 80    // default: 10
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/pointing.h>
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1800  // default: 600
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 80    // default: 10
 #include <input/processors.dtsi>
 
 &mmv {
@@ -265,16 +266,16 @@ macros {
             ;
     };
 
-    // ===== 화면 모서리 빠른 이동 매크로 (레이어 9의 5배 가속 + 600ms 이동) =====
+    // ===== 화면 모서리 빠른 이동 매크로 (레이어 9의 5배 가속 + 800ms 이동, X/Y 한 번에 입력) =====
     mv_top_left: mv_top_left {
         compatible = "zmk,behavior-macro";
         #binding-cells = <0>;
         wait-ms = <0>;
         tap-ms = <0>;
         bindings
-            = <&macro_press &mo 9 &mmv MOVE_LEFT &mmv MOVE_UP>
-            , <&macro_wait_time 600>
-            , <&macro_release &mmv MOVE_LEFT &mmv MOVE_UP &mo 9>
+            = <&macro_press &mo 9 &mmv (MOVE_LEFT | MOVE_UP)>
+            , <&macro_wait_time 800>
+            , <&macro_release &mmv (MOVE_LEFT | MOVE_UP) &mo 9>
             ;
     };
 
@@ -284,9 +285,9 @@ macros {
         wait-ms = <0>;
         tap-ms = <0>;
         bindings
-            = <&macro_press &mo 9 &mmv MOVE_RIGHT &mmv MOVE_UP>
-            , <&macro_wait_time 600>
-            , <&macro_release &mmv MOVE_RIGHT &mmv MOVE_UP &mo 9>
+            = <&macro_press &mo 9 &mmv (MOVE_RIGHT | MOVE_UP)>
+            , <&macro_wait_time 800>
+            , <&macro_release &mmv (MOVE_RIGHT | MOVE_UP) &mo 9>
             ;
     };
 
@@ -296,9 +297,9 @@ macros {
         wait-ms = <0>;
         tap-ms = <0>;
         bindings
-            = <&macro_press &mo 9 &mmv MOVE_LEFT &mmv MOVE_DOWN>
-            , <&macro_wait_time 600>
-            , <&macro_release &mmv MOVE_LEFT &mmv MOVE_DOWN &mo 9>
+            = <&macro_press &mo 9 &mmv (MOVE_LEFT | MOVE_DOWN)>
+            , <&macro_wait_time 800>
+            , <&macro_release &mmv (MOVE_LEFT | MOVE_DOWN) &mo 9>
             ;
     };
 
@@ -308,9 +309,9 @@ macros {
         wait-ms = <0>;
         tap-ms = <0>;
         bindings
-            = <&macro_press &mo 9 &mmv MOVE_RIGHT &mmv MOVE_DOWN>
-            , <&macro_wait_time 600>
-            , <&macro_release &mmv MOVE_RIGHT &mmv MOVE_DOWN &mo 9>
+            = <&macro_press &mo 9 &mmv (MOVE_RIGHT | MOVE_DOWN)>
+            , <&macro_wait_time 800>
+            , <&macro_release &mmv (MOVE_RIGHT | MOVE_DOWN) &mo 9>
             ;
     };
 
